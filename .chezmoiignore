@@ -54,9 +54,19 @@ skills-lock.json
 .claude/*.local.json
 .claude/settings.local.json
 
-# zsh config is for macOS/Linux only.
-{{ if eq .chezmoi.os "windows" }}
+# zsh config is for macOS/Linux machines that have zsh installed.
+{{ if or (eq .chezmoi.os "windows") (not (lookPath "zsh")) }}
 .zshrc
 .zshenv
 .zprofile
+{{ end }}
+
+# Homebrew and OrbStack setup only.
+{{ if ne .chezmoi.os "darwin" }}
+.zprofile
+{{ end }}
+
+# Omarchy ships its own prompt config; leave it in charge there.
+{{ if stat "/usr/share/omarchy" }}
+.config/starship.toml
 {{ end }}
