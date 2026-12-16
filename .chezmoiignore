@@ -65,3 +65,8 @@ skills-lock.json
 {{ if ne .chezmoi.os "darwin" }}
 .zprofile
 {{ end }}
+
+# Omarchy ships its own prompt config; leave it in charge there.
+{{ if stat "/usr/share/omarchy" }}
+.config/starship.toml
+{{ end }}
