@@ -1,0 +1,22 @@
+{{- /* Claude Code rewrites this file itself, so keep the rendered output in its
+       own format (2-space JSON) to avoid noise in `chezmoi diff`. */ -}}
+{
+  "enabledPlugins": {
+{{- if eq .chezmoi.os "linux" }}
+    "engineering@synced": false,
+    "figma@synced": false
+{{- else }}
+{{-   if eq .chezmoi.os "darwin" }}
+    "imessage@claude-plugins-official": true,
+{{-   end }}
+    "clangd-lsp@claude-plugins-official": true
+{{- end }}
+  },
+  "theme": "auto",
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "alwaysThinkingEnabled": false
+}

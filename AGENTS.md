@@ -19,7 +19,7 @@ Starts with Claude Code config; more tools will follow.
 | Reorder / add a topic           | `.chezmoitemplates/ai-instructions.md`        |
 | Onboard a new AI tool           | New `dot_<tool>/<file>.md.tmpl` (see below)   |
 | Codex config / prompts / rules  | See "Codex (first-class target)" below        |
-| Edit Claude settings            | `dot_claude/settings.json`                    |
+| Edit Claude settings (per OS)   | `dot_claude/settings.json.tmpl`               |
 | Edit Claude keybindings         | `dot_claude/keybindings.json`                 |
 | Add a Claude agent              | `dot_claude/agents/<name>.md`                 |
 | Add a slash command             | `dot_claude/commands/<name>.md`               |
